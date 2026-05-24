@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formulario registro</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .box {
+      width: 320px;
+      background: rgba(78, 42, 60, 0.94);
+      color: #fff;
+      padding: 18px;
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+
+    h3 { margin: 0 0 14px 0; font-size: 18px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 9px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(200,200,255,0.08);
+      border-radius: 4px;
+      background: rgba(255,255,255,0.02);
+      color: #eef;
+      box-sizing: border-box;
+    }
+
+    .terms {
+      font-size: 13px;
+      margin: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      background: #ec1edb;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    a.account {
+      display: block;
+      text-align: center;
+      margin-top: 12px;
+      color: #e6eef6;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .small {
+      font-size: 13px;
+      color: #d7dff0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h3>Formulario Registro</h3>
+
+    <form id="form">
+      <input id="nombre" type="text" placeholder="Ingrese su Nombre">
+      <input id="apellido" type="text" placeholder="Ingrese su Apellido">
+      <input id="correo" type="email" placeholder="Ingrese su Correo">
+      <input id="contrasena" type="password" placeholder="Ingrese su Contraseña">
+
+      <label class="terms">
+        <input id="terms" type="checkbox">
+        <span class="small">Estoy de acuerdo con Terminos y Condiciones</span>
+      </label>
+
+      <button type="submit">Registrar</button>
+
+      <a class="account" href="#">¿Ya tengo Cuenta?</a>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const apellido = document.getElementById('apellido').value.trim();
+      const correo = document.getElementById('correo').value.trim();
+      const contrasena = document.getElementById('contrasena').value;
+      const acepto = document.getElementById('terms').checked;
+
+      const texto = 
+        "Datos del formulario:\n" +
+        "Nombre: " + nombre + "\n" +
+        "Apellido: " + apellido + "\n" +
+        "Correo: " + correo + "\n" +
+        "Contraseña: " + (contrasena ? "********" : "(vacía)") + "\n" +
+        "Aceptó Términos: " + (acepto ? "Sí" : "No");
+
+      alert(texto); // ventana emergente
+      console.log({ nombre, apellido, correo, contrasena, acepto }); 
+    });
+  </script>
+
+</body>
+</html>
